@@ -1,0 +1,6 @@
+# placeholder requirements.txt
+Django==4.2.7
+mongoengine==0.27.0
+pymongo==4.6.0
+python-dateutil==2.8.2
+python-dotenv==1.0.0

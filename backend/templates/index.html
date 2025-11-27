@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer | Professional Task Management</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                </svg>
+                <h1>Smart Task Analyzer</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="exportBtn" title="Export Tasks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                </button>
+                <button class="btn-icon" id="clearBtn" title="Clear All Tasks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main">
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Intelligent Task Prioritization</h2>
+                <p class="hero-subtitle">Analyze and prioritize your tasks using advanced algorithms that consider urgency, importance, effort, and dependencies.</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statTotal">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statPending">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statCompleted">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statHours">0h</div>
+                        <div class="stat-label">Total Hours</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Grid Layout -->
+        <div class="grid-layout">
+
+            <!-- LEFT PANEL: Task Input -->
+            <div class="panel glass">
+                <div class="panel-header">
+                    <h3 class="panel-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+                        Add New Task
+                    </h3>
+                </div>
+
+                <div class="panel-body">
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <label class="form-label" for="title">
+                                Task Title
+                                <span class="required">*</span>
+                            </label>
+                            <input type="text" id="title" class="form-input" placeholder="Enter task title..." required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="due_date">
+                                    Due Date
+                                    <span class="required">*</span>
+                                </label>
+                                <input type="date" id="due_date" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="hours">
+                                    Estimated Hours
+                                </label>
+                                <input type="number" id="hours" class="form-input" min="0" step="0.5" value="1" placeholder="1.0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="importance">
+                                Importance Level
+                                <span class="importance-value" id="importanceValue">5</span>
+                            </label>
+                            <input type="range" id="importance" class="form-slider" min="1" max="10" value="5">
+                            <div class="slider-labels">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="dependencies">
+                                Dependencies
+                                <span class="hint">(Optional - comma separated IDs)</span>
+                            </label>
+                            <input type="text" id="dependencies" class="form-input" placeholder="e.g., 1, 3, 5">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="tags">
+                                Tags
+                                <span class="hint">(Optional - comma separated)</span>
+                            </label>
+                            <input type="text" id="tags" class="form-input" placeholder="e.g., urgent, client, design">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            Add Task
+                        </button>
+                    </form>
+
+                    <!-- Bulk Import Section -->
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <div class="bulk-import">
+                        <h4 class="section-title">Bulk Import (JSON)</h4>
+                        <textarea id="jsonInput" class="form-textarea" placeholder='[{"title": "Task 1", "due_date": "2025-12-31", "hours": 2, "importance": 7}]'></textarea>
+                        <button type="button" id="importBtn" class="btn btn-secondary btn-block">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"></path>
+                            </svg>
+                            Import Tasks
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Analysis & Results -->
+            <div class="panel glass">
+                <div class="panel-header">
+                    <h3 class="panel-title">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h14a2 2 0 002-2z"></path>
+                            <polyline points="16 10 12 14 8 10"></polyline>
+                        </svg>
+                        Analysis & Prioritization
+                    </h3>
+                </div>
+
+                <div class="panel-body">
+                    <!-- Strategy Selection -->
+                    <div class="strategy-section">
+                        <label class="form-label">Select Prioritization Strategy</label>
+                        <div class="strategy-grid">
+                            <div class="strategy-card active" data-strategy="smart">
+                                <div class="strategy-icon">🧠</div>
+                                <div class="strategy-name">Smart Balance</div>
+                                <div class="strategy-desc">Optimal balance of all factors</div>
+                            </div>
+                            <div class="strategy-card" data-strategy="fastest">
+                                <div class="strategy-icon">⚡</div>
+                                <div class="strategy-name">Quick Wins</div>
+                                <div class="strategy-desc">Prioritize fastest tasks</div>
+                            </div>
+                            <div class="strategy-card" data-strategy="impact">
+                                <div class="strategy-icon">🎯</div>
+                                <div class="strategy-name">High Impact</div>
+                                <div class="strategy-desc">Focus on importance</div>
+                            </div>
+                            <div class="strategy-card" data-strategy="deadline">
+                                <div class="strategy-icon">⏰</div>
+                                <div class="strategy-name">Deadline First</div>
+                                <div class="strategy-desc">Sort by due date</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="analyzeBtn" class="btn btn-primary btn-large btn-block">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                        Analyze & Prioritize Tasks
+                    </button>
+
+                    <!-- Loading State -->
+                    <div id="loading" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing your tasks...</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorBox" class="alert alert-error hidden"></div>
+
+                    <!-- Results Section -->
+                    <div id="resultsSection" class="results-section hidden">
+                        <div class="results-header">
+                            <h4 class="section-title">Prioritized Task List</h4>
+                            <div class="view-toggle">
+                                <button class="toggle-btn active" data-view="list">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                    </svg>
+                                </button>
+                                <button class="toggle-btn" data-view="grid">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="results" class="results-container"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Smart Task Analyzer. Built with intelligence.</p>
+    </div>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
